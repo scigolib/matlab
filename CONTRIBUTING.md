@@ -107,7 +107,9 @@ reference, UPSTREAM.md records it.
 
 - [README.md](README.md): features, quick start, current status. Every number has a command that produces it.
 - [CHANGELOG.md](CHANGELOG.md): Keep a Changelog format with Added, Changed, Fixed and Security sections. Each release
-  starts with a short intro, and a behaviour change carries an inline `Upgrading:` note.
+  starts with a short intro, and a behaviour change carries an inline `Upgrading:` note. Maintainers write the
+  `[Unreleased]` entry at merge time, crediting the author (`(#123, by @login)`); contributors do not edit the
+  file — the pull request description carries the summary the entry is written from.
 - [docs/guides](docs/guides/): QUICKSTART and DATATYPES. [docs/architecture](docs/architecture/OVERVIEW.md): packages.
 - [docs/QUALITY.md](docs/QUALITY.md): the engineering standard this library is held to, and how each part of it is
   enforced.
