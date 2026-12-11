@@ -3,7 +3,7 @@ module github.com/scigolib/matlab
 go 1.27.0
 
 require (
-	github.com/scigolib/hdf5 v0.15.0
+	github.com/scigolib/hdf5 v0.15.1
 	github.com/stretchr/testify v1.12.1
 )
 
