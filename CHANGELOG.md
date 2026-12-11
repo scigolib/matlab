@@ -1,13 +1,32 @@
-## [Unreleased]
+## [0.3.20] - 2026-12-11
+
+A dependency release: the library moves to the HDF5 module v0.15.1 and to a Go 1.27.0 minimum. No code of this
+library changed; the fixes below arrive through the HDF5 module.
+
+**Upgrading:** unsigned 4- and 8-byte integer attributes are now returned as `uint32`/`uint64` instead of
+`int32`/`int64` (above 2^31 and 2^63 they used to come back negative). Code that asserts the value types in
+`types.Variable.Attributes` must handle the unsigned types too. The Go minimum is 1.27.0: projects on Go 1.25 or
+1.26 keep working with v0.3.19.
 
 ### Changed
 - **The minimum Go version is now 1.27.0** (`go.mod` said `go 1.25`). We support only Go releases that still
   receive security fixes (1.26 and 1.27 today); Go 1.27 also enables generic methods, which let one type-safe
   method replace a family of per-type methods — so the API stays small. We use them only where they replace real
-  duplication. From v0.16.0 the floor will also match the HDF5 module this library builds on — a module's Go
-  version must be at least its dependencies'; the pinned v0.15.0 is still `go 1.25`. CI keeps the `stable` leg and
-  the job on the `go.mod` minimum; the `oldstable` leg (Go 1.26) is gone, because it is below the floor and cannot
-  build the module under `GOTOOLCHAIN: local`. Code that stays on Go 1.25 or 1.26 keeps working with v0.3.19.
+  duplication. The floor now matches the HDF5 module this library builds on — `github.com/scigolib/hdf5` v0.15.1
+  requires Go 1.27.0 too, and a module's Go version must be at least its dependencies'. CI keeps the `stable` leg
+  and the job on the `go.mod` minimum; the `oldstable` leg (Go 1.26) is gone, because it is below the floor and
+  cannot build the module under `GOTOOLCHAIN: local`.
+- **HDF5 dependency**: v0.15.0 → v0.15.1. New in the module: `OpenReader` for files that are not on disk under a
+  name (bytes in memory, a member of an archive, a range of a larger file), fixed-length string attributes of a
+  chosen size and padding, extendible datasets with no element yet, `FileWriter.Root()` and
+  `WithScalarAttributes()`.
+
+### Fixed
+- **Chunked datasets with a partial edge chunk** are written and read as the C library does: before, a chunk the
+  data did not fill was stored with only the elements it held, `h5dump` 2.x could not print such a dataset, and
+  the reader failed on or misread an edge chunk partial in a dimension other than the slowest.
+- **Unsigned 4- and 8-byte integer attributes** read negative above 2^31 and 2^63; they now come back as
+  `uint32`/`uint64`, as their datasets already did. The values are visible through `types.Variable.Attributes`.
 
 ---
 
