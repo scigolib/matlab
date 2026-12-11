@@ -143,7 +143,7 @@ Complex data, byte order and the file description are covered in the
 
 ## Current Status
 
-v0.3.19. Test coverage from `go test -cover`: 97.1% (root package), 97.4% (`internal/v5`), 86.8% (`internal/v73`),
+v0.3.20. Test coverage from `go test -cover`: 97.1% (root package), 97.4% (`internal/v5`), 86.8% (`internal/v73`),
 100% (`types`).
 
 ### Reading
