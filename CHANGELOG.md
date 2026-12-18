@@ -1,3 +1,24 @@
+## [0.3.21] - 2026-12-18
+
+A dependency release: the library moves to the HDF5 module v0.16.1. No code of this library changed; the new
+and fixed behaviour below arrives through the HDF5 module.
+
+### Changed
+- **HDF5 dependency**: v0.15.1 → v0.16.1. New in the module: appending rows to a chunked dataset created with
+  first dimension 0 and maximum `Unlimited` without rewriting it (`DatasetWriter.AppendRows`, `AppendRawRows`
+  and `Flush`; integer and floating-point datasets). `DatasetWriter.Close` now flushes the appended rows and
+  returns `Flush`'s error.
+
+### Fixed
+- **A version 3 or later contiguous data layout whose stored size disagrees with the dataspace and datatype**
+  is rejected as corrupt when the dataset is opened, as the C library does. Before, a malformed file whose
+  unallocated layout stored a size that did not match could read as millions of fill-value elements.
+- **Compound datasets with a variable-length string member** are read correctly: the reader bounds-checks the
+  record, skips the 4-byte length before the heap reference, and rejects a truncated record or a length that
+  disagrees with the heap object size as corrupt.
+
+---
+
 ## [0.3.20] - 2026-12-11
 
 A dependency release: the library moves to the HDF5 module v0.15.1 and to a Go 1.27.0 minimum. No code of this
