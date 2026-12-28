@@ -2,7 +2,7 @@
 
 > **Strategic Approach**: Leverage existing HDF5 library and MATLAB documentation
 
-**Last Updated**: 2026-12-18 | **Current Version**: v0.3.21 (PATCH ✅) | **Target**: v1.0.0 stable (2026)
+**Last Updated**: 2026-12-28 | **Current Version**: v0.3.21 (PATCH ✅) | **Target**: v1.0.0 stable (2026)
 
 ---
 
@@ -13,7 +13,7 @@ Build a **production-ready, pure Go MATLAB file library** with comprehensive **r
 ### Key Advantages
 
 ✅ **HDF5 Library with Write Support**
-- Pure Go HDF5 implementation at `github.com/scigolib/hdf5` (v0.16.1 as of v0.3.21)
+- Pure Go HDF5 implementation at `github.com/scigolib/hdf5` (v0.16.2 as of v0.3.21)
 - **HDF5 write support already implemented** (Create, WriteDataset, WriteAttribute, Group attributes)
 - **Nested datasets** and **Group attributes** support (v0.1.1-beta)
 - v7.3+ read/write via thin adapter layer
@@ -47,7 +47,7 @@ v0.2.0 STABLE (2025-11-21) ✅ → HDF5 v0.13.1 stable + production ready
          ↓ (1 day!)
 v0.3.0 STABLE (2025-11-21) ✅ → Production Quality (Grade A-)
          ↓
-v0.3.1–v0.3.21 (2026) ✅ → dependency updates through hdf5 v0.16.1,
+v0.3.1–v0.3.21 (2026) ✅ → dependency updates through hdf5 v0.16.2,
          32-bit target support, payload bounds, fuzzing,
          truncated-stream detection, regenerated v7.3 test files,
          MATLAB-written v7.3 files open, v7.3 output carries the MAT header
@@ -382,7 +382,7 @@ v2.0.0 → Only if breaking changes needed
 
 **Focus**: v0.4.0 - Context Support + Advanced Features
 
-**Current Status**: v0.3.21 STABLE released (2026-12-18) ✅
+**Current Status**: v0.3.21 STABLE released (2026-12-28) ✅
 
 **Planned Work**:
 1. **Context Support** ⭐ (TASK-013, v0.4.0)
@@ -415,7 +415,7 @@ v2.0.0 → Only if breaking changes needed
 
 **Required**:
 - Go 1.27+
-- github.com/scigolib/hdf5 (v0.16.1 as of v0.3.21) - for v7.3 support
+- github.com/scigolib/hdf5 (v0.16.2 as of v0.3.21) - for v7.3 support
   - Production-ready HDF5 implementation
   - Includes nested datasets and group attributes support
 
@@ -553,4 +553,4 @@ The following features are **not planned**:
 ---
 
 *Version 2.3*
-*Current: v0.3.21 STABLE (RELEASED 2026-12-18) | Next: v0.4.0 (Context Support) | Target: v1.0.0 (2026)*
+*Current: v0.3.21 STABLE (RELEASED 2026-12-28) | Next: v0.4.0 (Context Support) | Target: v1.0.0 (2026)*
