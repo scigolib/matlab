@@ -1,15 +1,19 @@
-## [0.3.21] - 2026-12-18
+## [0.3.21] - 2026-12-28
 
-A dependency release: the library moves to the HDF5 module v0.16.1. No code of this library changed; the new
+A dependency release: the library moves to the HDF5 module v0.16.2. No code of this library changed; the new
 and fixed behaviour below arrives through the HDF5 module.
 
 ### Changed
-- **HDF5 dependency**: v0.15.1 → v0.16.1. New in the module: appending rows to a chunked dataset created with
+- **HDF5 dependency**: v0.15.1 → v0.16.2. New in the module: appending rows to a chunked dataset created with
   first dimension 0 and maximum `Unlimited` without rewriting it (`DatasetWriter.AppendRows`, `AppendRawRows`
   and `Flush`; integer and floating-point datasets). `DatasetWriter.Close` now flushes the appended rows and
   returns `Flush`'s error.
 
 ### Fixed
+- **More than 240 attributes on one object** (a group, the root group or a dataset) failed to write with
+  `b-tree node is full`; the dense attribute name and creation-order indexes are now multi-level v2 B-trees,
+  as the C library builds them. Deleting attributes or links from a multi-level index, and modifying C-written
+  dense storage whose fractal heap has an indirect root, return `ErrNotSupported` before anything is written.
 - **A version 3 or later contiguous data layout whose stored size disagrees with the dataspace and datatype**
   is rejected as corrupt when the dataset is opened, as the C library does. Before, a malformed file whose
   unallocated layout stored a size that did not match could read as millions of fill-value elements.
